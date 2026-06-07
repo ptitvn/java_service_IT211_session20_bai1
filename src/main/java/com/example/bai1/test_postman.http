@@ -1,0 +1,28 @@
+### 1. Đăng nhập
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+###  2. Gọi API với token (dán token thật vào đây)
+GET http://localhost:8080/api/employees
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9.abc123...
+
+### 3. Refresh token (dán refreshToken thật vào đây)
+POST http://localhost:8080/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "eyJhbGciOiJIUzI1NiJ9..."
+}
+
+### 4. Đăng xuất
+POST http://localhost:8080/api/auth/logout
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+
+### 5. Gọi lại sau logout → phải nhận 401
+GET http://localhost:8080/api/employees
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
